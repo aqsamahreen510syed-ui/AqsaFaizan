@@ -83,6 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => {
                 gateOverlay.remove();
             }, 1500);
+
+            prepareLetterReveal();
+            gateOverlay.classList.add("opened");
+            document.body.classList.remove("gate-locked");
+            document.body.classList.add("gate-open");
         };
 
         gateOverlay.addEventListener("click", openInvitation);
@@ -92,6 +97,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 openInvitation();
             }
         });
+
+        const prepareLetterReveal = () => {
+            const targets = document.querySelectorAll(".couple-names .bride-name, .couple-names .groom-name");
+            let globalIndex = 0;
+
+            targets.forEach((el) => {
+                if (el.dataset.lettersSplit === "true") return;
+                const text = el.textContent;
+                el.textContent = "";
+
+                [...text].forEach((char) => {
+                    const span = document.createElement("span");
+                    span.className = "letter-reveal";
+                    span.textContent = char === " " ? "\u00A0" : char;
+                    span.style.animationDelay = `${0.9 + globalIndex * 0.08}s`;
+                    el.appendChild(span);
+                    globalIndex++;
+                });
+
+                el.dataset.lettersSplit = "true";
+            });
+        };
     }
 });
 
