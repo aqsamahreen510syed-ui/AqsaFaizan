@@ -155,7 +155,7 @@ body.gate-open .hero-content>*:nth-child(5) {
 
 /* Couple Calligraphy */
 .couple-names {
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Pinyon Script', cursive;
     font-weight: 400;
     font-size: clamp(3.4rem, 8.5vw, 5.8rem);
     color: var(--accent-light);
