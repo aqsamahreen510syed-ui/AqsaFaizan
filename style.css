@@ -215,7 +215,6 @@ body.gate-open .hero-content>h1.couple-names {
     font-weight: 400;
     line-height: 1.25;
     padding: 0.15em 0.45em;
-
 }
 
 .couple-names .bride-name,
@@ -294,17 +293,16 @@ body.gate-open .couple-names span.amp {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .glitter-sparkle {
-        display: none;
-    }
-}
 
-@media (prefers-reduced-motion: reduce) {
-
+    .glitter-sparkle,
     .couple-names .letter-reveal,
     .couple-names span.amp {
         opacity: 1;
         animation: none;
+    }
+
+    .glitter-sparkle {
+        display: none;
     }
 }
 

@@ -179,6 +179,7 @@ const timer = setInterval(function () {
         coupleEl.style.marginTop = `${drift}px`;
     }, { passive: true });
 })();
+
 // Gold glitter sparkles over the couple names
 (function coupleGlitter() {
     const coupleEl = document.querySelector(".couple-names");
@@ -191,13 +192,12 @@ const timer = setInterval(function () {
         sparkle.className = "glitter-sparkle";
         sparkle.textContent = Math.random() > 0.5 ? "✦" : "✧";
 
-        const rect = coupleEl.getBoundingClientRect();
-        const x = Math.random() * rect.width;
-        const y = Math.random() * rect.height;
+        const xPercent = 10 + Math.random() * 80;
+        const yPercent = 10 + Math.random() * 80;
         const size = 9 + Math.random() * 10;
 
-        sparkle.style.left = `${x}px`;
-        sparkle.style.top = `${y}px`;
+        sparkle.style.left = `${xPercent}%`;
+        sparkle.style.top = `${yPercent}%`;
         sparkle.style.fontSize = `${size}px`;
 
         coupleEl.appendChild(sparkle);
@@ -207,5 +207,5 @@ const timer = setInterval(function () {
         }, 1200);
     };
 
-    setInterval(spawnSparkle, 280);
+    setInterval(spawnSparkle, 400);
 })();
