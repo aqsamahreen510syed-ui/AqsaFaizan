@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const span = document.createElement("span");
                     span.className = "letter-reveal";
                     span.textContent = char === " " ? "\u00A0" : char;
-                    span.style.animationDelay = `${0.9 + globalIndex * 0.08}s`;
+                    span.style.animationDelay = `${0.9 + globalIndex * 0.012}s`;
                     el.appendChild(span);
                     globalIndex++;
                 });
