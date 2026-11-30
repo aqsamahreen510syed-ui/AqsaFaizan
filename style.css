@@ -10,7 +10,9 @@
     --text-muted: #695357;
 }
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -189,6 +191,16 @@ body.gate-open .hero-content>*:nth-child(5) {
     }
 }
 
+@keyframes goldShimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
 @keyframes ampReveal {
     0% {
         opacity: 0;
@@ -234,31 +246,18 @@ body.gate-open .hero-content>h1.couple-names {
 }
 
 body.gate-open .couple-names .letter-reveal {
-    @keyframes goldShimmer {
-        0% {
-            background-position: -200% center;
-        }
-
-        100% {
-            background-position: 200% center;
-        }
-    }
-
-    body.gate-open .couple-names .letter-reveal {
-        background: linear-gradient(90deg,
-                var(--accent-light) 0%,
-                var(--accent-light) 42%,
-                #ffffff 50%,
-                var(--accent-light) 58%,
-                var(--accent-light) 100%);
-        background-size: 250% auto;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        /* Run letterIn first, then start the infinite shimmer at 4.2s */
-        animation:
-            letterIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-            goldShimmer 4.5s ease-in-out 4.2s infinite;
-    }
+    background: linear-gradient(90deg,
+            var(--accent-light) 0%,
+            var(--accent-light) 42%,
+            #ffffff 50%,
+            var(--accent-light) 58%,
+            var(--accent-light) 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+        letterIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        goldShimmer 4.5s ease-in-out 4.5s infinite;
 }
 
 .couple-names span.amp {
@@ -283,61 +282,15 @@ body.gate-open .couple-names .letter-reveal {
 }
 
 body.gate-open .couple-names span.amp {
-    animation: ampReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.0s forwards;
+    animation: ampReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .couple-names .letter-reveal,
     .couple-names span.amp {
         opacity: 1;
         animation: none;
-    }
-}
-
-/* Starts right as the 1.4s doors open */
-body.gate-open .couple-names .bride-name {
-    animation: coupleNameReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
-}
-
-body.gate-open .couple-names span.amp {
-    animation: ampReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
-}
-
-body.gate-open .couple-names .groom-name {
-    animation: coupleNameReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 2.4s forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .couple-names .bride-name,
-    .couple-names span.amp,
-    .couple-names .groom-name {
-        opacity: 1;
-        animation: none;
-    }
-}
-
-/* Staggered reveal after the seal is tapped */
-body.gate-open .couple-names .bride-name {
-    animation: coupleNameReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-}
-
-body.gate-open .couple-names span.amp {
-    animation: ampReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
-}
-
-body.gate-open .couple-names .groom-name {
-    animation: coupleNameReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .couple-names .bride-name,
-    .couple-names span.amp,
-    .couple-names .groom-name {
-        opacity: 1;
-        animation: none;
+        -webkit-text-fill-color: var(--accent-light);
     }
 }
 
@@ -690,7 +643,6 @@ body.gate-locked {
 }
 
 /* Recessed 3D Gold Panel Molding on Each Door */
-
 .gate-molding {
     position: absolute;
     inset: 22px;
