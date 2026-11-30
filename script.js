@@ -172,3 +172,14 @@ const timer = setInterval(function () {
         container.appendChild(petal);
     }
 })();
+
+// Subtle downward drift on couple names while scrolling
+(function coupleScrollDrift() {
+    const coupleEl = document.querySelector(".couple-names");
+    if (!coupleEl) return;
+
+    window.addEventListener("scroll", () => {
+        const drift = Math.min(window.scrollY * 0.14, 45);
+        coupleEl.style.marginTop = `${drift}px`;
+    }, { passive: true });
+})();
