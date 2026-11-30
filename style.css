@@ -201,19 +201,21 @@ body.gate-open .hero-content>*:nth-child(5) {
     }
 }
 
-.hero-content > h1.couple-names,
-body.gate-open .hero-content > h1.couple-names {
+.hero-content>h1.couple-names,
+body.gate-open .hero-content>h1.couple-names {
     opacity: 1;
     transform: none;
     transition: none;
 }
 
 .couple-names {
-    font-family: 'Mea Culpa', cursive;
+    position: relative;
+    font-family: 'Lavishly Yours', cursive;
     font-size: clamp(3.1rem, 8.2vw, 5.2rem);
     font-weight: 400;
     line-height: 1.25;
     padding: 0.15em 0.45em;
+
 }
 
 .couple-names .bride-name,
@@ -263,7 +265,42 @@ body.gate-open .couple-names span.amp {
     animation: ampReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
 }
 
+@keyframes sparkleTwinkle {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -65%) scale(1.15) rotate(90deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -80%) scale(0.3) rotate(180deg);
+    }
+}
+
+.glitter-sparkle {
+    position: absolute;
+    pointer-events: none;
+    color: #fff3c4;
+    text-shadow:
+        0 0 6px rgba(243, 211, 140, 0.95),
+        0 0 14px rgba(201, 154, 69, 0.7);
+    z-index: 3;
+    animation: sparkleTwinkle 1.2s ease-in-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .glitter-sparkle {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
     .couple-names .letter-reveal,
     .couple-names span.amp {
         opacity: 1;

@@ -179,3 +179,33 @@ const timer = setInterval(function () {
         coupleEl.style.marginTop = `${drift}px`;
     }, { passive: true });
 })();
+// Gold glitter sparkles over the couple names
+(function coupleGlitter() {
+    const coupleEl = document.querySelector(".couple-names");
+    if (!coupleEl) return;
+
+    const spawnSparkle = () => {
+        if (!document.body.classList.contains("gate-open")) return;
+
+        const sparkle = document.createElement("span");
+        sparkle.className = "glitter-sparkle";
+        sparkle.textContent = Math.random() > 0.5 ? "✦" : "✧";
+
+        const rect = coupleEl.getBoundingClientRect();
+        const x = Math.random() * rect.width;
+        const y = Math.random() * rect.height;
+        const size = 9 + Math.random() * 10;
+
+        sparkle.style.left = `${x}px`;
+        sparkle.style.top = `${y}px`;
+        sparkle.style.fontSize = `${size}px`;
+
+        coupleEl.appendChild(sparkle);
+
+        setTimeout(() => {
+            sparkle.remove();
+        }, 1200);
+    };
+
+    setInterval(spawnSparkle, 280);
+})();
