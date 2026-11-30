@@ -40,16 +40,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
         targets.forEach((el) => {
             if (el.dataset.lettersSplit === "true") return;
-            const text = el.textContent;
+            const text = el.textContent.trim();
             el.textContent = "";
 
-            [...text].forEach((char) => {
-                const span = document.createElement("span");
-                span.className = "letter-reveal";
-                span.textContent = char === " " ? "\u00A0" : char;
-                span.style.animationDelay = `${0.9 + globalIndex * 0.1}s`;
-                el.appendChild(span);
-                globalIndex++;
+            const words = text.split(/\s+/);
+            words.forEach((word, wordIdx) => {
+                const wordSpan = document.createElement("span");
+                wordSpan.className = "word-wrap";
+
+                [...word].forEach((char) => {
+                    const charSpan = document.createElement("span");
+                    charSpan.className = "letter-reveal";
+                    charSpan.textContent = char;
+                    charSpan.style.animationDelay = `${0.9 + globalIndex * 0.09}s`;
+                    wordSpan.appendChild(charSpan);
+                    globalIndex++;
+                });
+
+                el.appendChild(wordSpan);
+
+                if (wordIdx < words.length - 1) {
+                    const spaceSpan = document.createElement("span");
+                    spaceSpan.className = "word-space";
+                    spaceSpan.innerHTML = "&nbsp;";
+                    el.appendChild(spaceSpan);
+                    globalIndex++;
+                }
             });
 
             el.dataset.lettersSplit = "true";

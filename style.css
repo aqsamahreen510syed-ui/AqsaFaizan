@@ -213,10 +213,21 @@ body.gate-open .hero-content>h1.couple-names {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-weight: 600;
-    font-size: clamp(2.4rem, 6.2vw, 4.1rem);
+    font-size: clamp(2.1rem, 6.2vw, 4.1rem);
     letter-spacing: 0.02em;
-    line-height: 1.2;
-    padding: 0.2em 0.4em;
+    line-height: 1.25;
+    padding: 0.2em 0.35em;
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+.couple-names .word-wrap {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.couple-names .word-space {
+    display: inline-block;
 }
 
 .couple-names .bride-name,
@@ -839,6 +850,11 @@ body.gate-locked {
 
     .verse-translation {
         font-size: 1.15rem;
+    }
+
+    .couple-names {
+        font-size: clamp(1.85rem, 6.5vw, 2.5rem);
+        padding: 0.15em 0.2em;
     }
 
     .countdown {
