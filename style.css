@@ -176,11 +176,11 @@ body.gate-open .hero-content>*:nth-child(5) {
         0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
-/* Couple Calligraphy */
+/* Couple Names — Royal Editorial Serif Matching the Aesthetic */
 @keyframes letterIn {
     0% {
         opacity: 0;
-        transform: translateY(14px) scale(0.95);
+        transform: translateY(14px) scale(0.96);
     }
 
     100% {
@@ -210,22 +210,24 @@ body.gate-open .hero-content>h1.couple-names {
 
 .couple-names {
     position: relative;
-    font-family: 'Lavishly Yours', cursive;
-    font-size: clamp(3.1rem, 8.2vw, 5.2rem);
-    font-weight: 400;
-    line-height: 1.25;
-    padding: 0.15em 0.45em;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6.2vw, 4.1rem);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    padding: 0.2em 0.4em;
 }
 
 .couple-names .bride-name,
 .couple-names .groom-name {
     display: inline-block;
     color: var(--accent-light);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
 }
 
 .couple-names .groom-name {
-    margin-top: 0.35rem;
+    margin-top: 0.25rem;
 }
 
 .couple-names .letter-reveal {
@@ -236,7 +238,7 @@ body.gate-open .hero-content>h1.couple-names {
 }
 
 body.gate-open .couple-names .letter-reveal {
-    animation: letterIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: letterIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .couple-names span.amp {
@@ -245,10 +247,11 @@ body.gate-open .couple-names .letter-reveal {
     justify-content: center;
     gap: 0.75rem;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.85rem;
+    font-size: 1.55rem;
     font-style: italic;
+    font-weight: 500;
     color: var(--bg-light);
-    margin: 0.25rem 0;
+    margin: 0.35rem 0;
     opacity: 0;
 }
 
@@ -264,6 +267,7 @@ body.gate-open .couple-names span.amp {
     animation: ampReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
 }
 
+/* Whole-Page Gold Glitter */
 @keyframes sparkleTwinkle {
     0% {
         opacity: 0;
@@ -271,7 +275,7 @@ body.gate-open .couple-names span.amp {
     }
 
     50% {
-        opacity: 1;
+        opacity: 0.95;
         transform: translate(-50%, -65%) scale(1.15) rotate(90deg);
     }
 
@@ -282,27 +286,25 @@ body.gate-open .couple-names span.amp {
 }
 
 .glitter-sparkle {
-    position: absolute;
+    position: fixed;
     pointer-events: none;
     color: #fff3c4;
     text-shadow:
         0 0 6px rgba(243, 211, 140, 0.95),
-        0 0 14px rgba(201, 154, 69, 0.7);
-    z-index: 3;
-    animation: sparkleTwinkle 1.2s ease-in-out forwards;
+        0 0 14px rgba(201, 154, 69, 0.65);
+    z-index: 45;
+    animation: sparkleTwinkle 1.3s ease-in-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .glitter-sparkle {
+        display: none;
+    }
 
-    .glitter-sparkle,
     .couple-names .letter-reveal,
     .couple-names span.amp {
         opacity: 1;
         animation: none;
-    }
-
-    .glitter-sparkle {
-        display: none;
     }
 }
 

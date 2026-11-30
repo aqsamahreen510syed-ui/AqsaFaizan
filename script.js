@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const span = document.createElement("span");
                 span.className = "letter-reveal";
                 span.textContent = char === " " ? "\u00A0" : char;
-                span.style.animationDelay = `${0.9 + globalIndex * 0.12}s`;
+                span.style.animationDelay = `${0.9 + globalIndex * 0.1}s`;
                 el.appendChild(span);
                 globalIndex++;
             });
@@ -180,10 +180,10 @@ const timer = setInterval(function () {
     }, { passive: true });
 })();
 
-// Gold glitter sparkles over the couple names
-(function coupleGlitter() {
-    const coupleEl = document.querySelector(".couple-names");
-    if (!coupleEl) return;
+// Whole-page gold glitter sparkles after seal opens
+(function pageGlitter() {
+    const isMobile = window.innerWidth < 600;
+    const intervalMs = isMobile ? 550 : 320;
 
     const spawnSparkle = () => {
         if (!document.body.classList.contains("gate-open")) return;
@@ -192,20 +192,20 @@ const timer = setInterval(function () {
         sparkle.className = "glitter-sparkle";
         sparkle.textContent = Math.random() > 0.5 ? "✦" : "✧";
 
-        const xPercent = 10 + Math.random() * 80;
-        const yPercent = 10 + Math.random() * 80;
+        const xPercent = 4 + Math.random() * 92;
+        const yPercent = 6 + Math.random() * 88;
         const size = 9 + Math.random() * 10;
 
         sparkle.style.left = `${xPercent}%`;
         sparkle.style.top = `${yPercent}%`;
         sparkle.style.fontSize = `${size}px`;
 
-        coupleEl.appendChild(sparkle);
+        document.body.appendChild(sparkle);
 
         setTimeout(() => {
             sparkle.remove();
-        }, 1200);
+        }, 1300);
     };
 
-    setInterval(spawnSparkle, 400);
+    setInterval(spawnSparkle, intervalMs);
 })();
