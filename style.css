@@ -180,24 +180,12 @@ body.gate-open .hero-content>*:nth-child(5) {
 @keyframes letterIn {
     0% {
         opacity: 0;
-        transform: translateY(14px);
-        filter: blur(4px);
+        transform: translateY(14px) scale(0.95);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0);
-        filter: blur(0);
-    }
-}
-
-@keyframes goldShimmer {
-    0% {
-        background-position: -200% center;
-    }
-
-    100% {
-        background-position: 200% center;
+        transform: translateY(0) scale(1);
     }
 }
 
@@ -213,8 +201,8 @@ body.gate-open .hero-content>*:nth-child(5) {
     }
 }
 
-.hero-content>h1.couple-names,
-body.gate-open .hero-content>h1.couple-names {
+.hero-content > h1.couple-names,
+body.gate-open .hero-content > h1.couple-names {
     opacity: 1;
     transform: none;
     transition: none;
@@ -242,22 +230,12 @@ body.gate-open .hero-content>h1.couple-names {
 .couple-names .letter-reveal {
     display: inline-block;
     opacity: 0;
-    will-change: opacity, transform, filter;
+    color: var(--accent-light);
+    will-change: opacity, transform;
 }
 
 body.gate-open .couple-names .letter-reveal {
-    background: linear-gradient(90deg,
-            var(--accent-light) 0%,
-            var(--accent-light) 42%,
-            #ffffff 50%,
-            var(--accent-light) 58%,
-            var(--accent-light) 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation:
-        letterIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-        goldShimmer 4.5s ease-in-out 4.5s infinite;
+    animation: letterIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .couple-names span.amp {
@@ -290,7 +268,6 @@ body.gate-open .couple-names span.amp {
     .couple-names span.amp {
         opacity: 1;
         animation: none;
-        -webkit-text-fill-color: var(--accent-light);
     }
 }
 
